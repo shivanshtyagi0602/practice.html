@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Restaurant Menu</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff3e0;
+            margin: 0;
+            color: #452b19;
+        }
+        header {
+            background: #9a3412;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+        .item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .emoji { font-size: 45px; }
+        button {
+            background: #9a3412;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        footer { text-align: center; padding: 15px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Food Corner</h1>
+        <p>Fresh and delicious meals</p>
+    </header>
+    <main class="menu">
+        <div class="item">
+            <div class="emoji">🍕</div>
+            <h3>Pizza</h3>
+            <p>Price $8</p>
+            <button onclick="add(8)">Add</button>
+        </div>
+        <div class="item">
+            <div class="emoji">🍔</div>
+            <h3>Burger</h3>
+            <p>Price $5</p>
+            <button onclick="add(5)">Add</button>
+        </div>
+        <div class="item">
+            <div class="emoji">🥤</div>
+            <h3>Juice</h3>
+            <p>Price $3</p>
+            <button onclick="add(3)">Add</button>
+        </div>
+    </main>
+    <footer>
+        <h2 id="total">Total $0</h2>
+        <button onclick="resetCart()">Clear Cart</button>
+    </footer>
+    <script>
+        let total = 0;
+
+        function add(price) {
+            total += price;
+            document.getElementById("total").textContent =
+                "Total $" + total;
+        }
+
+        function resetCart() {
+            total = 0;
+            document.getElementById("total").textContent = "Total $0";
+        }
+    </script>
+</body>
+</html>
