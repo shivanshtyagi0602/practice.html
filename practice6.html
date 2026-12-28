@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Digital Clock</title>
+    <style>
+        body {
+            margin: 0;
+            background: #101820;
+            color: #00ff99;
+            font-family: Arial;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+        }
+        .clock {
+            text-align: center;
+            background: #192b33;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px #00ff9944;
+        }
+        #time {
+            font-size: 48px;
+            font-family: monospace;
+        }
+        #date {
+            color: white;
+            font-size: 18px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #00ff99;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <h2>Digital Clock</h2>
+        <div id="time"></div>
+        <p id="date"></p>
+        <button id="toggle">Switch Format</button>
+    </div>
+    <script>
+        let use24 = true;
+
+        function updateClock() {
+            let now = new Date();
+            document.getElementById("time").textContent =
+                now.toLocaleTimeString("en-US", {
+                    hour12: !use24
+                });
+            document.getElementById("date").textContent =
+                now.toDateString();
+        }
+
+        document.getElementById("toggle").onclick = function() {
+            use24 = !use24;
+            updateClock();
+        };
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
