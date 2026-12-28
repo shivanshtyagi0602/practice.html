@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Marks Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f0ff;
+            padding: 30px;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #0002;
+        }
+        h2 { color: #2454a6; text-align: center; }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 5px;
+        }
+        input { border: 1px solid #bbb; }
+        button {
+            background: #2454a6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #result {
+            background: #eef5ff;
+            padding: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Marks Calculator</h2>
+        <form id="marksForm">
+            <label>Maths (out of 100)</label>
+            <input type="number" min="0" max="100" required>
+            <label>Science (out of 100)</label>
+            <input type="number" min="0" max="100" required>
+            <label>English (out of 100)</label>
+            <input type="number" min="0" max="100" required>
+            <button>Calculate Result</button>
+        </form>
+        <p id="result">Result appears here.</p>
+    </div>
+    <script>
+        document.getElementById("marksForm").onsubmit = function(e) {
+            e.preventDefault();
+            let marks = [...this.querySelectorAll("input")]
+                .map(input => Number(input.value));
+            let total = marks.reduce((a, b) => a + b, 0);
+            let percent = total / 3;
+            let grade = percent >= 80 ? "A" :
+                        percent >= 60 ? "B" :
+                        percent >= 40 ? "C" : "D";
+
+            document.getElementById("result").textContent =
+                `Total: ${total}/300 | Percentage: ${percent.toFixed(2)}% | Grade: ${grade}`;
+        };
+    </script>
+</body>
+</html>
