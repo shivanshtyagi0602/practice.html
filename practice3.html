@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+    .calculator {
+      width: min(90vw, 360px);
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 20px;
+      box-sizing: border-box;
+      box-shadow: 0 12px 30px #0005;
+    }
+    #display {
+      width: 100%;
+      height: 65px;
+      box-sizing: border-box;
+      background: #0f172a;
+      color: #fff;
+      text-align: right;
+      font-size: 30px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+    button {
+      height: 52px;
+      border: none;
+      border-radius: 10px;
+      background: #475569;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.25); }
+    .operator { background: #ea580c; }
+    .clear { background: #dc2626; }
+    .equal { background: #16a34a; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Calculator</h2>
+    <input id="display" value="0" readonly>
+    <div class="keys">
+      <button class="clear" onclick="clearAll()">C</button>
+      <button onclick="backspace()">⌫</button>
+      <button onclick="squareRoot()">√</button>
+      <button class="operator" onclick="choose('/')">÷</button>
+
+      <button onclick="digit('7')">7</button>
+      <button onclick="digit('8')">8</button>
+      <button onclick="digit('9')">9</button>
+      <button class="operator" onclick="choose('*')">×</button>
+
+      <button onclick="digit('4')">4</button>
+      <button onclick="digit('5')">5</button>
+      <button onclick="digit('6')">6</button>
+      <button class="operator" onclick="choose('-')">−</button>
+
+      <button onclick="digit('1')">1</button>
+      <button onclick="digit('2')">2</button>
+      <button onclick="digit('3')">3</button>
+      <button class="operator" onclick="choose('+')">+</button>
+
+      <button onclick="digit('0')">0</button>
+      <button onclick="digit('.')">.</button>
+      <button onclick="percent()">%</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    let first = null;
+    let operation = null;
+    let fresh = true;
+
+    function digit(n) {
+      if (fresh || display.value === 'Error') {
+        display.value = n === '.' ? '0.' : n;
+        fresh = false;
+      } else if (!(n === '.' && display.value.includes('.'))) {
+        display.value = display.value === '0' && n !== '.'
+          ? n : display.value + n;
+      }
+    }
+
+    function clearAll() {
+      display.value = '0';
+      first = null;
+      operation = null;
+      fresh = true;
+    }
+
+    function backspace() {
+      if (!fresh) display.value = display.value.slice(0, -1) || '0';
+    }
+
+    function showResult(value) {
+      display.value = Number.isFinite(value)
+        ? String(Number(value.toPrecision(12))) : 'Error';
+      fresh = true;
+    }
+
+    function choose(op) {
+      if (operation && !fresh) calculate();
+      if (display.value === 'Error') return;
+      first = Number(display.value);
+      operation = op;
+      fresh = true;
+    }
+
+    function calculate() {
+      if (first === null || !operation) return;
+      const second = Number(display.value);
+      let result;
+      switch (operation) {
+        case '+': result = first + second; break;
+        case '-': result = first - second; break;
+        case '*': result = first * second; break;
+        case '/': result = first / second; break;
+      }
+      showResult(result);
+      first = null;
+      operation = null;
+    }
+
+    function squareRoot() {
+      showResult(Math.sqrt(Number(display.value)));
+    }
+
+    function percent() {
+      showResult(Number(display.value) / 100);
+    }
+  </script>
+</body>
+</html>
