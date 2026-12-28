@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Color Changer</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #dbeafe;
+            transition: background 0.4s;
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+        }
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 20px #0003;
+        }
+        .colors {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        button {
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .colors button {
+            width: 38px;
+            height: 38px;
+        }
+        #random {
+            background: #222;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h1>Color Changer</h1>
+        <p>Select a background color</p>
+        <div class="colors">
+            <button aria-label="Red" style="background:red"
+                onclick="changeColor('red')"></button>
+            <button aria-label="Blue" style="background:blue"
+                onclick="changeColor('blue')"></button>
+            <button aria-label="Green" style="background:green"
+                onclick="changeColor('green')"></button>
+            <button aria-label="Yellow" style="background:yellow"
+                onclick="changeColor('yellow')"></button>
+        </div>
+        <p id="current">Color: #dbeafe</p>
+        <button id="random">Random Color</button>
+        <button onclick="changeColor('#dbeafe')">Reset</button>
+    </div>
+    <script>
+        function changeColor(color) {
+            document.body.style.background = color;
+            document.getElementById("current").textContent =
+                "Color: " + color;
+        }
+
+        document.getElementById("random").onclick = function() {
+            let color = "#" + Math.floor(Math.random() * 16777216)
+                .toString(16).padStart(6, "0");
+            changeColor(color);
+        };
+    </script>
+</body>
+</html>
